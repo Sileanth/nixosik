@@ -71,6 +71,7 @@
                   android-studio.enable = true;
                   wireguard.enable = true;
                   flatpak.enable = true;
+                  bluetooth.enable = true;
                 };
               }
             ];
