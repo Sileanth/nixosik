@@ -23,6 +23,8 @@ in
       enable = true;
 
     };
+    services.displayManager.defaultSession = lib.mkForce "plasma";
+
     environment.systemPackages = with pkgs; [
       grim
       slurp

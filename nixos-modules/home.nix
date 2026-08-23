@@ -22,6 +22,7 @@ in
     environment.systemPackages = with pkgs; [
       chromium
       wireguard-tools
+      openlogi
       vscode
       zed-editor
       lazygit
@@ -29,6 +30,9 @@ in
       btop
       fzf
       uv
+
+      tidal-hifi
+      tidal-dl
 
       elan
       go
@@ -43,13 +47,22 @@ in
       pnpm
       nodejs
       codex
+      t3code
+      # chatgpt
       jetbrains.clion
-      jetbrains.rustrover
+      jetbrains.rust-rover
       code-cursor
       opencode
       clang
       clang-tools
       bear
+      # solaar
+
+      freecad
+      blender
+      openscad
+      openscad-lsp
+      orca-slicer
 
 
       just
