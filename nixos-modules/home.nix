@@ -30,9 +30,12 @@ in
       btop
       fzf
       uv
+      odin
+      ols
 
       tidal-hifi
       tidal-dl
+      raylib
 
       elan
       go
@@ -43,12 +46,10 @@ in
       rustup
       rust-analyzer
 
-      gemini-cli
       pnpm
       nodejs
       codex
       t3code
-      # chatgpt
       jetbrains.clion
       jetbrains.rust-rover
       code-cursor
@@ -56,7 +57,6 @@ in
       clang
       clang-tools
       bear
-      # solaar
 
       freecad
       blender
@@ -67,7 +67,6 @@ in
 
       just
       obsidian
-      ghostty
       ente-auth
       bitwarden-cli
     ];

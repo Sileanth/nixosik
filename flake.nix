@@ -9,10 +9,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
   };
 
@@ -108,6 +104,7 @@
                   steam.enable = true;
                   bluetooth.enable = true;
                   flatpak.enable = true;
+                  ghostty.enable = true;
                 };
               }
             ];
