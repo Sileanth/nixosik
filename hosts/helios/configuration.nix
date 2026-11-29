@@ -15,7 +15,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "helios"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -99,6 +98,18 @@
       #  thunderbird
     ];
   };
+
+  # Secondary NVMe storage.  Its root directory is made writable by the
+  # primary desktop user after it has been mounted.
+  fileSystems."/home/sileanth/storage" = {
+    device = "/dev/disk/by-uuid/3a1c5a24-1a4c-49a8-a012-b3389c6aea71";
+    fsType = "ext4";
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /home/sileanth/storage 0755 sileanth users -"
+  ];
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

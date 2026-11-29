@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 let
@@ -21,14 +22,19 @@ in
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       chromium
+      pkgs-unstable.antigravity-hub
       wireguard-tools
-      openlogi
-      vscode
+      ryubing
+      pkgs-unstable.openlogi
       zed-editor
+      proton-vpn
+      calibre
       lazygit
+      qbittorrent
       ripgrep
       btop
       fzf
+      vlc
       uv
       odin
       ols
@@ -41,6 +47,8 @@ in
       go
       dig
       gopls
+      vscodium
+
 
       ansible
       rustup
@@ -48,21 +56,21 @@ in
 
       pnpm
       nodejs
-      codex
-      t3code
-      jetbrains.clion
-      jetbrains.rust-rover
-      code-cursor
-      opencode
+      pkgs-unstable.codex
+      pkgs-unstable.t3code
+      # jetbrains.clion
+      # jetbrains.rust-rover
+      # code-cursor
+      # opencode
       clang
       clang-tools
       bear
 
-      freecad
+      # freecad
       blender
       openscad
       openscad-lsp
-      orca-slicer
+      pkgs-unstable.orca-slicer
 
 
       just

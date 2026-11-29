@@ -21,10 +21,8 @@ in
     home-manager.users.sileanth = {
       programs.ghostty = {
         enable = true;
-        shellIntegration = {
-          enableFishIntegration = true;
-          enableZshIntegration = true;
-        };
+        enableFishIntegration = true;
+        enableZshIntegration = true;
         settings = {
           command = "zsh";
 

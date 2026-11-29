@@ -2,11 +2,17 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    masterhub = {
+      url = "path:/home/sileanth/Projects/masterhub/implementation";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     home-manager = {
-      url = "github:nix-community/home-manager";
+      # url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
@@ -46,11 +52,13 @@
             };
             modules = cfg_modules ++ [
               ./hosts/helios/configuration.nix
+              inputs.masterhub.nixosModules.default
               inputs.home-manager.nixosModules.home-manager
               {
+                services.masterhub.enable = true;
                 mc = {
                   ddc.enable = true;
-                  ollama.enable = false;
+                  ollama.enable = true;
                   docker.enable = true;
                   kdeconnect.enable = true;
                   niri.enable = true;
@@ -59,15 +67,19 @@
                   hyprland.enable = true;
                   steam.enable = true;
                   nix.enable = true;
-                  nvidia.enable = true;
+                  amdGpu.enable = true;
                   home.enable = true;
                   kitty.enable = true;
-                  noctulia.enable = true;
+                  # noctulia.enable = true;
                   quickshell.enable = true;
                   android-studio.enable = true;
                   wireguard.enable = true;
                   flatpak.enable = true;
                   bluetooth.enable = true;
+                  ghostty.enable = true;
+                  logitech.enable = true;
+                  waydroid.enable = true;
+                  raddebugger.enable = true;
                 };
               }
             ];

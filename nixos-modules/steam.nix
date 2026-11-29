@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 let
@@ -22,6 +23,22 @@ in
     programs.steam = {
       enable = true;
 
+    };
+    programs.gamescope.enable = true;
+    programs.gamemode.enable = true;
+   
+
+    home-manager.users.sileanth = {
+
+      home.packages = (with pkgs; [
+        bottles
+	lutris
+
+      ] )++
+     (with pkgs-unstable; [
+      heroic
+     ]);
+       
     };
 
   };
