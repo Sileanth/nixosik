@@ -35,6 +35,7 @@ in
       btop
       fzf
       vlc
+      jellyfin-desktop
       uv
       odin
       ols
