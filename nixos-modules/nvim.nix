@@ -29,6 +29,9 @@ in
     environment.systemPackages = with pkgs; [
       nixd
       nixfmt
+      curl
+      gnutar
+      unzip
     ];
 
     home-manager.users.sileanth =

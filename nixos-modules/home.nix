@@ -20,7 +20,12 @@ in
 
   };
   config = lib.mkIf cfg.enable {
+    programs.java.enable = true;
+
     environment.systemPackages = with pkgs; [
+      kotlin
+      gradle
+      maven
       chromium
       pkgs-unstable.antigravity-hub
       wireguard-tools
@@ -30,6 +35,8 @@ in
       proton-vpn
       calibre
       lazygit
+      jujutsu
+      jjui
       qbittorrent
       ripgrep
       btop

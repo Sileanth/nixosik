@@ -71,7 +71,22 @@ in
 
     programs.nix-ld = {
       enable = true;
-
+      libraries = with pkgs; [
+        freetype
+        fontconfig
+        alsa-lib
+        glib
+        dbus
+        expat
+        libxkbcommon
+        libGL
+        cups
+        libx11
+        libxext
+        libxrender
+        libxtst
+        libxi
+      ];
     };
   };
 }

@@ -3,11 +3,17 @@
 
 
 
-vim.pack.add({ 'https://github.com/neovim/nvim-lspconfig' })
+vim.pack.add({
+  'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/mfussenegger/nvim-dap',
+  'https://github.com/JetBrains/intellij-lsp.nvim',
+})
 
 vim.lsp.config('*', {
   capabilities = require('blink.cmp').get_lsp_capabilities(),
 })
+
+require('intellij-lsp').setup({})
 
 vim.lsp.config('clangd', {
   cmd = {
